@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ErrorMessage } from './components/ErrorMessage'
 import { Loader } from './components/Loader'
+import { PokemonModal } from './components/PokemonModal'
 import { PokemonGrid } from './components/PokemonGrid'
 import { SearchBar } from './components/SearchBar'
 import { SearchResults } from './components/SearchResults'
@@ -8,6 +9,7 @@ import { ThemeToggle } from './components/ThemeToggle'
 import { useDebouncedValue } from './hooks/useDebouncedValue'
 import { usePokemonList } from './hooks/usePokemonList'
 import { useTheme } from './hooks/useTheme'
+import type { Pokemon } from './types'
 import { normalizeQuery } from './utils/search'
 
 export default function App() {
@@ -16,6 +18,7 @@ export default function App() {
   const [query, setQuery] = useState('')
   const debouncedQuery = useDebouncedValue(query.trim(), 300)
   const searchQuery = normalizeQuery(debouncedQuery)
+  const [selected, setSelected] = useState<Pokemon | null>(null)
 
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-slate-900">
@@ -39,6 +42,7 @@ export default function App() {
             key={searchQuery}
             query={searchQuery}
             label={debouncedQuery}
+            onSelect={setSelected}
           />
         ) : (
           <>
@@ -51,10 +55,18 @@ export default function App() {
               />
             )}
 
-            {status === 'success' && <PokemonGrid {...grid} />}
+            {status === 'success' && <PokemonGrid {...grid} onSelect={setSelected} />}
           </>
         )}
       </main>
+
+      {selected && (
+        <PokemonModal
+          key={selected.id}
+          pokemon={selected}
+          onClose={() => setSelected(null)}
+        />
+      )}
     </div>
   )
 }

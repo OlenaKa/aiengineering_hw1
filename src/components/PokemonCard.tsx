@@ -4,16 +4,25 @@ import { getTypeColor } from './typeColors'
 
 interface Props {
   pokemon: Pokemon
+  onSelect: (pokemon: Pokemon) => void
 }
 
-export function PokemonCard({ pokemon }: Props) {
+export function PokemonCard({ pokemon, onSelect }: Props) {
   const name = formatName(pokemon.name)
 
   return (
     <article
       data-testid="pokemon-card"
-      className="flex flex-col rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-200 transition hover:shadow-md dark:bg-slate-800 dark:ring-slate-700"
+      className="relative flex h-full flex-col rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-200 transition hover:shadow-md hover:ring-cyan-300 dark:bg-slate-800 dark:ring-slate-700 dark:hover:ring-cyan-700"
     >
+      {/* Covers the whole card: a click anywhere, or Enter on focus, opens the details. */}
+      <button
+        type="button"
+        onClick={() => onSelect(pokemon)}
+        aria-label={`Докладніше про ${name}`}
+        aria-haspopup="dialog"
+        className="absolute inset-0 z-10 cursor-pointer rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-500"
+      />
       <div className="flex aspect-square items-center justify-center rounded-xl bg-gray-50 dark:bg-slate-700/50">
         {pokemon.image ? (
           <img

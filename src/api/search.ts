@@ -1,4 +1,5 @@
 import { BASE_URL, getJson } from './pokeapi'
+import { cached } from '../utils/cached'
 import { errorMessage } from '../utils/errors'
 import { matches, MIN_TYPE_ABILITY_QUERY } from '../utils/search'
 
@@ -32,21 +33,6 @@ export interface SearchIndex {
 function idFromUrl(url: string): number {
   const match = /\/(\d+)\/?$/.exec(url)
   return match ? Number(match[1]) : Number.MAX_SAFE_INTEGER
-}
-
-/**
- * Caches a promise by key. A rejected promise is dropped, so the next call
- * makes a new request. Shared requests take no AbortSignal: one search must
- * not cancel a request another search is waiting for.
- */
-function cached<T>(cache: Map<string, Promise<T>>, key: string, load: () => Promise<T>) {
-  let promise = cache.get(key)
-  if (!promise) {
-    promise = load()
-    cache.set(key, promise)
-    promise.catch(() => cache.delete(key))
-  }
-  return promise
 }
 
 const indexCache = new Map<string, Promise<SearchIndex>>()

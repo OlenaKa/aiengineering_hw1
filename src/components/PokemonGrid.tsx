@@ -13,6 +13,7 @@ interface Props {
   loadMore: () => void
   retry: () => void
   retryFailed: () => void
+  onSelect: (pokemon: Pokemon) => void
 }
 
 /** Cards, errors of partly loaded pages and the "Ще" button. */
@@ -26,13 +27,14 @@ export function PokemonGrid({
   loadMore,
   retry,
   retryFailed,
+  onSelect,
 }: Props) {
   return (
     <>
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {pokemon.map((p) => (
           <li key={p.id}>
-            <PokemonCard pokemon={p} />
+            <PokemonCard pokemon={p} onSelect={onSelect} />
           </li>
         ))}
       </ul>

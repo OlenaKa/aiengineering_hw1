@@ -1,3 +1,4 @@
+import type { Pokemon } from '../types'
 import { usePokemonSearch } from '../hooks/usePokemonSearch'
 import { formatName } from '../utils/formatName'
 import { ErrorMessage } from './ErrorMessage'
@@ -10,6 +11,7 @@ interface Props {
   query: string
   /** What the user typed, shown in messages. */
   label: string
+  onSelect: (pokemon: Pokemon) => void
 }
 
 /** `ability/solar-power` → `можливість Solar power` */
@@ -19,7 +21,7 @@ function formatLookup(key: string): string {
 }
 
 /** Render with `key={query}` so every new query starts from a fresh state. */
-export function SearchResults({ query, label }: Props) {
+export function SearchResults({ query, label, onSelect }: Props) {
   const {
     status,
     error,
@@ -65,7 +67,7 @@ export function SearchResults({ query, label }: Props) {
       <p className="mb-3 text-sm text-gray-600 dark:text-slate-400" aria-live="polite">
         Знайдено: {matches.length}
       </p>
-      <PokemonGrid {...grid} />
+      <PokemonGrid {...grid} onSelect={onSelect} />
     </>
   )
 }
