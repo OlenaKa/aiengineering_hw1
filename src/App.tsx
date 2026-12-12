@@ -4,22 +4,30 @@ import { Loader } from './components/Loader'
 import { PokemonGrid } from './components/PokemonGrid'
 import { SearchBar } from './components/SearchBar'
 import { SearchResults } from './components/SearchResults'
+import { ThemeToggle } from './components/ThemeToggle'
 import { useDebouncedValue } from './hooks/useDebouncedValue'
 import { usePokemonList } from './hooks/usePokemonList'
+import { useTheme } from './hooks/useTheme'
 import { normalizeQuery } from './utils/search'
 
 export default function App() {
   const { status, error, ...grid } = usePokemonList()
+  const { theme, toggleTheme } = useTheme()
   const [query, setQuery] = useState('')
   const debouncedQuery = useDebouncedValue(query.trim(), 300)
   const searchQuery = normalizeQuery(debouncedQuery)
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <header className="bg-[oklch(0.82_0.11_204.22)] text-slate-900 shadow">
-        <div className="mx-auto max-w-6xl px-4 py-5">
-          <h1 className="text-2xl font-bold">Покленд</h1>
-          <p className="text-sm text-slate-700">Каталог покемонів з PokeAPI</p>
+    <div className="min-h-screen bg-gray-100 dark:bg-slate-900">
+      <header className="bg-[oklch(0.82_0.11_204.22)] text-slate-900 shadow dark:bg-slate-800 dark:text-slate-100">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-5">
+          <div>
+            <h1 className="text-2xl font-bold">Покленд</h1>
+            <p className="text-sm text-slate-700 dark:text-slate-300">
+              Каталог покемонів з PokeAPI
+            </p>
+          </div>
+          <ThemeToggle theme={theme} onToggle={toggleTheme} />
         </div>
       </header>
 

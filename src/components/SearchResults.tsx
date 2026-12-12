@@ -62,7 +62,7 @@ export function SearchResults({ query, label }: Props) {
   return (
     <>
       {lookupsError}
-      <p className="mb-3 text-sm text-gray-600" aria-live="polite">
+      <p className="mb-3 text-sm text-gray-600 dark:text-slate-400" aria-live="polite">
         Знайдено: {matches.length}
       </p>
       <PokemonGrid {...grid} />

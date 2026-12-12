@@ -54,13 +54,13 @@ export function PokemonGrid({
               type="button"
               onClick={loadMore}
               disabled={isLoadingMore}
-              className="min-w-40 rounded-lg bg-red-600 px-6 py-2.5 font-medium text-white shadow-sm hover:bg-red-700 disabled:cursor-not-allowed disabled:bg-red-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+              className="min-w-40 rounded-lg bg-[oklch(0.82_0.11_204.22)] px-6 py-2.5 font-medium text-slate-900 shadow-sm hover:bg-[oklch(0.76_0.11_204.22)] disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-700 dark:bg-slate-800 dark:text-slate-100 dark:ring-1 dark:ring-slate-700 dark:hover:bg-slate-700 dark:focus-visible:ring-cyan-500"
             >
               {isLoadingMore ? (
                 <span className="flex items-center justify-center gap-2">
                   <span
                     aria-hidden="true"
-                    className="h-4 w-4 animate-spin rounded-full border-2 border-white/50 border-t-white"
+                    className="h-4 w-4 animate-spin rounded-full border-2 border-current/30 border-t-current"
                   />
                   Завантаження…
                 </span>

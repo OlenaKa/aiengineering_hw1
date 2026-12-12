@@ -12,9 +12,9 @@ export function PokemonCard({ pokemon }: Props) {
   return (
     <article
       data-testid="pokemon-card"
-      className="flex flex-col rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-200 transition hover:shadow-md"
+      className="flex flex-col rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-200 transition hover:shadow-md dark:bg-slate-800 dark:ring-slate-700"
     >
-      <div className="flex aspect-square items-center justify-center rounded-xl bg-gray-50">
+      <div className="flex aspect-square items-center justify-center rounded-xl bg-gray-50 dark:bg-slate-700/50">
         {pokemon.image ? (
           <img
             src={pokemon.image}
@@ -23,17 +23,17 @@ export function PokemonCard({ pokemon }: Props) {
             className="h-full w-full object-contain p-2"
           />
         ) : (
-          <span className="text-sm text-gray-400">Немає зображення</span>
+          <span className="text-sm text-gray-400 dark:text-slate-500">Немає зображення</span>
         )}
       </div>
 
-      <p className="mt-3 text-xs font-medium text-gray-400">
+      <p className="mt-3 text-xs font-medium text-gray-400 dark:text-slate-500">
         #{String(pokemon.id).padStart(3, '0')}
       </p>
-      <h2 className="text-lg font-semibold text-gray-900">{name}</h2>
+      <h2 className="text-lg font-semibold text-gray-900 dark:text-slate-100">{name}</h2>
 
       <div className="mt-2">
-        <h3 className="text-xs font-medium uppercase tracking-wide text-gray-500">
+        <h3 className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-slate-400">
           Тип
         </h3>
         <ul className="mt-1 flex flex-wrap gap-1.5">
@@ -49,15 +49,15 @@ export function PokemonCard({ pokemon }: Props) {
       </div>
 
       <div className="mt-3">
-        <h3 className="text-xs font-medium uppercase tracking-wide text-gray-500">
+        <h3 className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-slate-400">
           Можливості
         </h3>
-        <ul className="mt-1 space-y-0.5 text-sm text-gray-700">
+        <ul className="mt-1 space-y-0.5 text-sm text-gray-700 dark:text-slate-300">
           {pokemon.abilities.map((ability) => (
             <li key={ability.name}>
               {formatName(ability.name)}
               {ability.hidden && (
-                <span className="text-gray-400"> (прихована)</span>
+                <span className="text-gray-400 dark:text-slate-500"> (прихована)</span>
               )}
             </li>
           ))}

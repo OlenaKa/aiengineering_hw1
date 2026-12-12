@@ -12,10 +12,10 @@ export function ErrorMessage({
   return (
     <div
       role="alert"
-      className="mx-auto my-6 max-w-md rounded-xl border border-red-200 bg-red-50 p-4 text-center"
+      className="mx-auto my-6 max-w-md rounded-xl border border-red-200 bg-red-50 p-4 text-center dark:border-red-900 dark:bg-red-950/40"
     >
-      <p className="font-semibold text-red-700">{title}</p>
-      <p className="mt-1 text-sm text-red-600">{message}</p>
+      <p className="font-semibold text-red-700 dark:text-red-300">{title}</p>
+      <p className="mt-1 text-sm text-red-600 dark:text-red-400">{message}</p>
       <button
         type="button"
         onClick={onRetry}
