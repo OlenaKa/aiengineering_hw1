@@ -2,16 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { fetchPokemonByNames, fetchPokemonPage, PAGE_SIZE } from '../api/pokeapi'
 import type { Pokemon, PokemonDetails } from '../types'
 import { errorMessage, isAbortError } from '../utils/errors'
+import { mergeUnique } from '../utils/mergeUnique'
 
 export type InitialStatus = 'loading' | 'success' | 'error'
-
-/** Merge without duplicates by id, keeping Pokedex order. */
-function mergeUnique(prev: Pokemon[], next: Pokemon[]): Pokemon[] {
-  const seen = new Set(prev.map((p) => p.id))
-  return [...prev, ...next.filter((p) => !seen.has(p.id))].sort(
-    (a, b) => a.id - b.id,
-  )
-}
 
 export function usePokemonList() {
   // First page
